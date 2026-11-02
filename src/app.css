@@ -1,0 +1,223 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/*
+ * Colors
+ * --bg is the page background, --ink is its predetermined text color.
+ * Every pair below meets WCAG AA for body text (lowest is orange at 6.1:1),
+ * and --ink-muted (dates, secondary text) stays above 4.5:1 on all of them.
+ *
+ * The site cycles through these in a fixed order (see src/lib/themes.ts). Each
+ * page load starts at a random point in it; clicking "Emily" moves to the next.
+ * Without JavaScript, it follows the visitor's system setting: cream in light
+ * mode, cocoa in dark mode.
+ */
+:root {
+	--bg: oklch(95% 0.02 80);
+	--ink: oklch(25% 0.02 70);
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: oklch(28% 0.02 70);
+		--ink: oklch(96% 0.01 90);
+		color-scheme: dark;
+	}
+}
+
+/* Themes: these must come after the defaults above so they win. */
+[data-theme='cream'] {
+	--bg: oklch(95% 0.02 80);
+	--ink: oklch(25% 0.02 70);
+	color-scheme: light;
+}
+
+[data-theme='cocoa'] {
+	--bg: oklch(28% 0.02 70);
+	--ink: oklch(96% 0.01 90);
+	color-scheme: dark;
+}
+
+[data-theme='yellow'] {
+	--bg: oklch(87% 0.17 85);
+	--ink: oklch(32% 0.12 300);
+	color-scheme: light;
+}
+
+[data-theme='orange'] {
+	--bg: oklch(70% 0.2 45);
+	--ink: oklch(22% 0.06 30);
+	color-scheme: light;
+}
+
+[data-theme='purple'] {
+	--bg: oklch(72% 0.15 300);
+	--ink: oklch(24% 0.08 270);
+	color-scheme: light;
+}
+
+[data-theme='blue'] {
+	--bg: oklch(40% 0.16 260);
+	--ink: oklch(93% 0.1 92);
+	color-scheme: dark;
+}
+
+[data-theme='green'] {
+	--bg: oklch(68% 0.16 165);
+	--ink: oklch(22% 0.05 165);
+	color-scheme: light;
+}
+
+:root {
+	--ink-muted: color-mix(in oklch, var(--ink) 82%, var(--bg));
+
+	/* Luxurious Script for headings; Georgia (a system font) for everything else */
+	--font-display: 'Luxurious Script', 'Snell Roundhand', cursive;
+	--font-body: Georgia, 'Times New Roman', serif;
+
+	/* Type scale: perfect fourth (1.333) from an 18px base */
+	--step-0: 1.125rem;
+	--step-1: 1.5rem;
+	--step-2: 2rem;
+	--step-3: 2.666rem;
+	--step-4: 3.553rem;
+	--step-display: clamp(4.5rem, 14vw, 10rem);
+
+	--measure: 34em;
+	--gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+html {
+	background: var(--bg);
+	color: var(--ink);
+	transition:
+		background-color 450ms ease,
+		color 450ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		transition: none;
+	}
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-body);
+	font-size: var(--step-0);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+/* Script letters join up, so headings keep normal letter-spacing and get extra
+   line-height for the swashes. */
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	font-weight: 400;
+	line-height: 1.15;
+	margin: 0;
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+a {
+	color: inherit;
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+a:hover {
+	text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+::selection {
+	background: var(--ink);
+	color: var(--bg);
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Page titles on About, Writing, and individual pieces */
+.page-title {
+	font-size: clamp(var(--step-4), 9vw, 6.5rem);
+	line-height: 1.05;
+}
+
+/* Long-form text: the About page and pieces of writing */
+.prose {
+	max-width: var(--measure);
+}
+
+.prose > * {
+	margin-block: 0;
+}
+
+.prose > * + * {
+	margin-top: 1em;
+}
+
+.prose h2 {
+	font-size: var(--step-3);
+	margin-top: 1.25em;
+}
+
+.prose h3 {
+	font-size: var(--step-2);
+	margin-top: 1.25em;
+}
+
+.prose blockquote {
+	margin-inline: 0;
+	padding-left: 1em;
+	border-left: 2px solid currentColor;
+	font-style: italic;
+	font-size: var(--step-1);
+	line-height: 1.45;
+}
+
+.prose blockquote > p {
+	margin: 0;
+}
+
+.prose ul,
+.prose ol {
+	padding-left: 1.25em;
+}
+
+.prose code {
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-size: 0.88em;
+}
+
+.prose pre {
+	overflow-x: auto;
+	padding: 1em;
+	border-radius: 4px;
+	background: color-mix(in oklch, var(--ink) 8%, var(--bg));
+}
+
+.prose hr {
+	border: 0;
+	border-top: 1px solid var(--ink-muted);
+	margin-block: 2.5em;
+}

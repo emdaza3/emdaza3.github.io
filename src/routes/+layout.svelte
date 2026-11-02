@@ -1,0 +1,125 @@
+<script lang="ts">
+	import '@fontsource/luxurious-script/400.css';
+	import '../app.css';
+
+	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
+	import favicon from '#lib/assets/favicon.svg';
+	import { nextTheme, themeOnLoad } from '#lib/themes.js';
+	import MobileMenu from '#lib/components/MobileMenu.svelte';
+	import type { LayoutProps } from './$types';
+
+	let { children }: LayoutProps = $props();
+
+	const nav = [
+		{ route: '/about', label: 'About' },
+		{ route: '/writing', label: 'Writing' }
+	] as const;
+
+	function currentState(route: string): 'page' | 'true' | undefined {
+		const id = page.route.id ?? '';
+		if (id === route) return 'page';
+		if (id.startsWith(`${route}/`)) return 'true';
+		return undefined;
+	}
+
+	const links = $derived(
+		nav.map((item) => ({
+			href: resolve(item.route),
+			label: item.label,
+			current: currentState(item.route)
+		}))
+	);
+</script>
+
+<svelte:head>
+	<link rel="icon" href={favicon} />
+	{@html themeOnLoad}
+</svelte:head>
+
+<div class="site">
+	<header class="masthead">
+		<a class="name" href={resolve('/')} aria-current={currentState('/')} onclick={nextTheme}>Emily</a>
+		<nav class="nav-wide" aria-label="Main">
+			<ul>
+				{#each links as link (link.href)}
+					<li>
+						<a href={link.href} aria-current={link.current}>{link.label}</a>
+					</li>
+				{/each}
+			</ul>
+		</nav>
+	</header>
+
+	<main>
+		{@render children()}
+	</main>
+</div>
+
+<div class="nav-narrow">
+	<MobileMenu {links} />
+</div>
+
+<style>
+	.site {
+		min-height: 100svh;
+		max-width: 76rem;
+		margin-inline: auto;
+		padding: var(--gutter);
+		display: grid;
+		grid-template-rows: auto 1fr;
+		gap: clamp(3rem, 9vw, 7rem);
+	}
+
+	.masthead {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem 2rem;
+	}
+
+	.name {
+		font-family: var(--font-display);
+		font-size: var(--step-3);
+		line-height: 1;
+		text-decoration: none;
+	}
+
+	nav ul {
+		display: flex;
+		gap: 1.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	nav a {
+		text-decoration-line: none;
+	}
+
+	nav a:hover,
+	nav a[aria-current] {
+		text-decoration-line: underline;
+	}
+
+	/* Below 40rem the header links give way to the menu button at the bottom left. */
+	.nav-narrow {
+		display: none;
+	}
+
+	@media (max-width: 40rem) {
+		.nav-wide {
+			display: none;
+		}
+
+		.nav-narrow {
+			display: contents;
+		}
+
+		/* Leave room so the menu button never covers the end of the page. */
+		.site {
+			padding-bottom: calc(var(--gutter) * 2 + 3rem);
+		}
+	}
+</style>
