@@ -5,71 +5,65 @@
 }
 
 /*
- * Colors
- * --bg is the page background, --ink is its predetermined text color.
- * Every pair below meets WCAG AA for body text (lowest is orange at 6.1:1),
- * and --ink-muted (dates, secondary text) stays above 4.5:1 on all of them.
+ * Colors: seven themes, each a pair of a pastel and a deep tone in contrasting
+ * hues. On a light-mode device the pastel is the background and the deep tone
+ * the text; in dark mode they swap. Every pair is at least 7.5:1 for body text
+ * either way, and --ink-muted (dates, secondary text) stays above 5:1.
  *
  * The site cycles through these in a fixed order (see src/lib/themes.ts). Each
  * page load starts at a random point in it; clicking "Emily" moves to the next.
- * Without JavaScript, it follows the visitor's system setting: cream in light
- * mode, cocoa in dark mode.
+ * Without JavaScript, it shows cream (or its dark flip, espresso).
  */
 :root {
-	--bg: oklch(95% 0.02 80);
-	--ink: oklch(25% 0.02 70);
+	--pastel: oklch(95% 0.03 85);
+	--deep: oklch(28% 0.025 65);
+	--bg: var(--pastel);
+	--ink: var(--deep);
 	color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: oklch(28% 0.02 70);
-		--ink: oklch(96% 0.01 90);
+		--bg: var(--deep);
+		--ink: var(--pastel);
 		color-scheme: dark;
 	}
 }
 
 /* Themes: these must come after the defaults above so they win. */
 [data-theme='cream'] {
-	--bg: oklch(95% 0.02 80);
-	--ink: oklch(25% 0.02 70);
-	color-scheme: light;
+	--pastel: oklch(95% 0.03 85); /* cream */
+	--deep: oklch(28% 0.025 65); /* espresso brown */
 }
 
-[data-theme='cocoa'] {
-	--bg: oklch(28% 0.02 70);
-	--ink: oklch(96% 0.01 90);
-	color-scheme: dark;
+[data-theme='butter'] {
+	--pastel: oklch(91% 0.1 95); /* butter yellow */
+	--deep: oklch(32% 0.12 320); /* plum */
 }
 
-[data-theme='yellow'] {
-	--bg: oklch(87% 0.17 85);
-	--ink: oklch(32% 0.12 300);
-	color-scheme: light;
+[data-theme='peach'] {
+	--pastel: oklch(86% 0.09 62); /* peach */
+	--deep: oklch(33% 0.06 210); /* deep teal */
 }
 
-[data-theme='orange'] {
-	--bg: oklch(70% 0.2 45);
-	--ink: oklch(22% 0.06 30);
-	color-scheme: light;
+[data-theme='blush'] {
+	--pastel: oklch(87% 0.075 0); /* blush pink */
+	--deep: oklch(33% 0.08 155); /* forest green */
 }
 
-[data-theme='purple'] {
-	--bg: oklch(72% 0.15 300);
-	--ink: oklch(24% 0.08 270);
-	color-scheme: light;
+[data-theme='lavender'] {
+	--pastel: oklch(84% 0.075 300); /* lavender */
+	--deep: oklch(33% 0.12 15); /* burgundy */
 }
 
-[data-theme='blue'] {
-	--bg: oklch(40% 0.16 260);
-	--ink: oklch(93% 0.1 92);
-	color-scheme: dark;
+[data-theme='sky'] {
+	--pastel: oklch(87% 0.06 235); /* powder blue */
+	--deep: oklch(36% 0.1 45); /* rust */
 }
 
-[data-theme='green'] {
-	--bg: oklch(68% 0.16 165);
-	--ink: oklch(22% 0.05 165);
-	color-scheme: light;
+[data-theme='sage'] {
+	--pastel: oklch(87% 0.075 130); /* sage */
+	--deep: oklch(30% 0.1 265); /* navy */
 }
 
 :root {

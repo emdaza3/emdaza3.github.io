@@ -1,6 +1,6 @@
 # www-emily
 
-Emily's website. SvelteKit, built to static files, run with [bun](https://bun.sh).
+Emily Daza's personal website. SvelteKit, prerendered to static files, run with [bun](https://bun.sh).
 
 ```sh
 bun install
@@ -10,9 +10,14 @@ bun run build    # static site in build/
 bun run preview  # serve the build locally
 ```
 
+All copy on the site is first person, in Emily's voice.
+
 ## Where things live
 
-- **Pages:** `src/routes/` has home (`+page.svelte`), `about/`, and `writing/`.
-- **Writing:** one markdown file per piece in `src/writing/`. The file name becomes its address (`src/writing/on-walking.md` → `/writing/on-walking/`). Each piece needs `title` and `date` (YYYY-MM-DD) in its frontmatter, and can have a `description`.
-- **Themes:** background and text color pairs are in `src/app.css` under `[data-theme='…']`, and their ids are listed in `src/lib/themes.ts`. The site cycles through them in that list's order. Each page load starts at a random point in it, and clicking "Emily" in the header moves to the next one.
+- **Home** (`src/routes/+page.svelte`): greeting, short intro, framed portrait, the latest piece of writing, and a LinkedIn link. The intro text is `bio` in `src/lib/data/resume.ts`.
+- **Portrait:** the photo is `src/lib/assets/emily.jpg`. The cameo frame (oval, solid line, bead ring) is `src/lib/components/Portrait.svelte` and takes the theme's text color.
+- **About** (`src/routes/about/`): the resume, rendered from `src/lib/data/resume.ts` (Work, Leadership, Features, Education, Certifications). Edit the data file, not the page. Sections and entries show in the order they're listed.
+- **Writing:** one markdown file per piece in `src/writing/`. The file name becomes its address (`src/writing/on-walking.md` → `/writing/on-walking/`). Each piece needs `title` and `date` (YYYY-MM-DD) in its frontmatter, and can have a `description`, which shows under the title in the list. The newest piece also appears on the home page.
+- **Themes:** seven themes in `src/app.css` under `[data-theme='…']`, each a pastel and a deep tone in contrasting hues. Light-mode devices get the pastel as the background; dark-mode devices get the pair flipped. The ids, in cycle order, are in `src/lib/themes.ts`. Each page load starts at a random point in the cycle, and clicking "Emily" in the header moves to the next theme.
+- **Mobile menu:** below 40rem, the header links move into a bottom-left hamburger menu (`src/lib/components/MobileMenu.svelte`) that turns into a cross when open.
 - **Fonts:** headings use Luxurious Script (`@fontsource/luxurious-script`, open-source). Body text uses Georgia, a system font on Mac, Windows, and iOS; Android falls back to its default serif.

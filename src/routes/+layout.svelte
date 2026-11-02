@@ -67,6 +67,8 @@
 		margin-inline: auto;
 		padding: var(--gutter);
 		display: grid;
+		/* minmax(0, …) keeps wide content from stretching the page past the screen. */
+		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto 1fr;
 		gap: clamp(3rem, 9vw, 7rem);
 	}
