@@ -21,3 +21,7 @@ All copy on the site is first person, in Emily's voice.
 - **Themes:** seven themes in `src/app.css` under `[data-theme='…']`, each a pastel and a deep tone in contrasting hues. Light-mode devices get the pastel as the background; dark-mode devices get the pair flipped. The ids, in cycle order, are in `src/lib/themes.ts`. Each page load starts at a random point in the cycle, and clicking "Emily" in the header moves to the next theme.
 - **Mobile menu:** below 40rem, the header links move into a bottom-left hamburger menu (`src/lib/components/MobileMenu.svelte`) that turns into a cross when open.
 - **Fonts:** headings use Luxurious Script (`@fontsource/luxurious-script`, open-source). Body text uses Georgia, a system font on Mac, Windows, and iOS; Android falls back to its default serif.
+
+## Deploying
+
+Pushing to `master` deploys to GitHub Pages via `.github/workflows/deploy.yml` (bun build, Node 24), served at [emilymdaza.com](https://emilymdaza.com). The domain's DNS is on Cloudflare: A/AAAA records for the apex point at GitHub Pages, `www` is a CNAME to `suhitaga.github.io`, and all records are DNS-only (not proxied) so GitHub can issue the HTTPS certificate.
