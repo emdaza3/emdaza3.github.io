@@ -24,4 +24,4 @@ All copy on the site is first person, in Emily's voice.
 
 ## Deploying
 
-Pushing to `master` deploys to GitHub Pages via `.github/workflows/deploy.yml` (bun build, Node 24), served at [emilymdaza.com](https://emilymdaza.com). The domain's DNS is on Cloudflare: A/AAAA records for the apex point at GitHub Pages, `www` is a CNAME to `suhitaga.github.io`, and all records are DNS-only (not proxied) so GitHub can issue the HTTPS certificate.
+Pushing to `master` deploys to GitHub Pages via `.github/workflows/deploy.yml` (built with `bun --bun`, no Node needed), served at [emilymdaza.com](https://emilymdaza.com). The domain's DNS is on Cloudflare: A/AAAA records for the apex point at GitHub Pages, `www` is a CNAME to `suhitaga.github.io`, and all records are DNS-only (not proxied) so GitHub can issue the HTTPS certificate.

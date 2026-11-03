@@ -20,16 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # SvelteKit 3 needs Node 22.17+; vite runs under Node even when started by bun.
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-
       - uses: oven-sh/setup-bun@v2
 
       - run: bun install --frozen-lockfile
 
-      - run: bun run build
+      # --bun runs vite on bun's runtime instead of the runner's Node
+      # (SvelteKit 3 would otherwise need Node 22.17+).
+      - run: bun --bun run build
 
       - uses: actions/upload-pages-artifact@v3
         with:
