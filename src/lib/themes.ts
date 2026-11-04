@@ -11,18 +11,28 @@
  * background; dark-mode devices see it flipped. To add a theme, add its id here
  * and a matching block in app.css.
  */
-export const themes = ['cream', 'butter', 'peach', 'blush', 'lavender', 'sky', 'sage'] as const;
-
 import { updateFavicon } from './favicon.js';
+import { updateThemeColor } from './theme-color.js';
+
+export const themes = ['cream', 'butter', 'peach', 'blush', 'lavender', 'sky', 'sage'] as const;
 
 export type Theme = (typeof themes)[number];
 
-/** Moves to the next theme in the cycle, and recolors the tab icon to match. */
+/**
+ * Recolors the parts of the browser outside the page to the current theme:
+ * the tab icon (desktop) and the address/status bar (phones).
+ */
+export function syncBrowserColors() {
+	updateFavicon();
+	updateThemeColor();
+}
+
+/** Moves to the next theme in the cycle, and recolors the browser to match. */
 export function nextTheme() {
 	const root = document.documentElement;
 	const index = themes.indexOf(root.dataset.theme as Theme);
 	root.dataset.theme = themes[(index + 1) % themes.length];
-	updateFavicon();
+	syncBrowserColors();
 }
 
 /**

@@ -6,8 +6,7 @@
 	import { page } from '$app/state';
 	import { asset, resolve } from '$app/paths';
 	import favicon from '#lib/assets/favicon.svg';
-	import { updateFavicon } from '#lib/favicon.js';
-	import { nextTheme, themeOnLoad } from '#lib/themes.js';
+	import { nextTheme, syncBrowserColors, themeOnLoad } from '#lib/themes.js';
 	import MobileMenu from '#lib/components/MobileMenu.svelte';
 	import type { LayoutProps } from './$types';
 
@@ -33,13 +32,13 @@
 		}))
 	);
 
-	// Color the tab icon to match the theme picked on load, and re-color it
-	// when the device switches between light and dark mode.
+	// Match the tab icon and the phone browser bar to the theme picked on load,
+	// and again when the device switches between light and dark mode.
 	onMount(() => {
-		updateFavicon();
+		syncBrowserColors();
 		const scheme = matchMedia('(prefers-color-scheme: dark)');
-		scheme.addEventListener('change', updateFavicon);
-		return () => scheme.removeEventListener('change', updateFavicon);
+		scheme.addEventListener('change', syncBrowserColors);
+		return () => scheme.removeEventListener('change', syncBrowserColors);
 	});
 </script>
 
@@ -49,6 +48,10 @@
 	<link rel="icon" href={asset('favicon-32.png')} sizes="32x32" type="image/png" />
 	<link rel="icon" href={favicon} type="image/svg+xml" />
 	<link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+	<!-- Phone browser bar color before JavaScript runs (cream / dark brown);
+	     updateThemeColor then sets both to the current theme. -->
+	<meta name="theme-color" content="#f8edd8" media="(prefers-color-scheme: light)" />
+	<meta name="theme-color" content="#32261c" media="(prefers-color-scheme: dark)" />
 	{@html themeOnLoad}
 </svelte:head>
 
