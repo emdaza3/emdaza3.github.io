@@ -1,8 +1,9 @@
 /**
  * The tab icon: the "E" from Luxurious Script on a rounded square, in the
  * current theme's colors. Browsers that support it (Chrome, Firefox, Edge)
- * update the tab icon whenever the theme changes; others keep the static
- * fallback in src/lib/assets/favicon.svg (cream/espresso, flipped in dark mode).
+ * update the tab icon whenever the theme changes. Phones and Safari use the
+ * static PNGs in static/ (favicon-32.png, apple-touch-icon.png), and
+ * src/lib/assets/favicon.svg is the SVG before JavaScript runs.
  */
 
 // Outline of the Luxurious Script "E", fitted and centered in a 64×64 box.
@@ -19,7 +20,7 @@ export function updateFavicon() {
 	const styles = getComputedStyle(document.documentElement);
 	const bg = styles.getPropertyValue('--bg').trim();
 	const ink = styles.getPropertyValue('--ink').trim();
-	const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+	const link = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
 	if (!bg || !ink || !link) return;
 	link.href = `data:image/svg+xml,${encodeURIComponent(faviconSvg(bg, ink))}`;
 }

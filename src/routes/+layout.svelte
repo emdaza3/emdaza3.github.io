@@ -4,7 +4,7 @@
 
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import favicon from '#lib/assets/favicon.svg';
 	import { updateFavicon } from '#lib/favicon.js';
 	import { nextTheme, themeOnLoad } from '#lib/themes.js';
@@ -44,7 +44,11 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<!-- PNGs for phones and Safari; the SVG (recolored to the theme by
+	     updateFavicon) wins in Chrome, Firefox, and Edge. -->
+	<link rel="icon" href={asset('favicon-32.png')} sizes="32x32" type="image/png" />
+	<link rel="icon" href={favicon} type="image/svg+xml" />
+	<link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
 	{@html themeOnLoad}
 </svelte:head>
 
