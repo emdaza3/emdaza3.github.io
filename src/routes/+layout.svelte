@@ -2,9 +2,11 @@
 	import '@fontsource/luxurious-script/400.css';
 	import '../app.css';
 
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import favicon from '#lib/assets/favicon.svg';
+	import { updateFavicon } from '#lib/favicon.js';
 	import { nextTheme, themeOnLoad } from '#lib/themes.js';
 	import MobileMenu from '#lib/components/MobileMenu.svelte';
 	import type { LayoutProps } from './$types';
@@ -30,6 +32,15 @@
 			current: currentState(item.route)
 		}))
 	);
+
+	// Color the tab icon to match the theme picked on load, and re-color it
+	// when the device switches between light and dark mode.
+	onMount(() => {
+		updateFavicon();
+		const scheme = matchMedia('(prefers-color-scheme: dark)');
+		scheme.addEventListener('change', updateFavicon);
+		return () => scheme.removeEventListener('change', updateFavicon);
+	});
 </script>
 
 <svelte:head>

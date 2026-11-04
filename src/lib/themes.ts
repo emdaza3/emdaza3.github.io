@@ -13,13 +13,16 @@
  */
 export const themes = ['cream', 'butter', 'peach', 'blush', 'lavender', 'sky', 'sage'] as const;
 
+import { updateFavicon } from './favicon.js';
+
 export type Theme = (typeof themes)[number];
 
-/** Moves to the next theme in the cycle. */
+/** Moves to the next theme in the cycle, and recolors the tab icon to match. */
 export function nextTheme() {
 	const root = document.documentElement;
 	const index = themes.indexOf(root.dataset.theme as Theme);
 	root.dataset.theme = themes[(index + 1) % themes.length];
+	updateFavicon();
 }
 
 /**
