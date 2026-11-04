@@ -1,11 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Meta from '#lib/components/Meta.svelte';
 	import { formatDate, pieces } from '#lib/writing.js';
 </script>
 
-<svelte:head>
-	<title>Writing | Emily</title>
-</svelte:head>
+<Meta title="Writing | Emily Daza" description="Writing by Emily Daza." />
 
 <h1 class="page-title">Writing</h1>
 

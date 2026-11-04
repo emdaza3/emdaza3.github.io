@@ -135,6 +135,14 @@ a:hover {
 	text-decoration-thickness: 2px;
 }
 
+/* Phones: taps on links and buttons act immediately (no double-tap zoom, so
+   tapping "Emily" quickly keeps cycling colors) and without Safari's grey flash. */
+a,
+button {
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
 :focus-visible {
 	outline: 2px solid var(--ink);
 	outline-offset: 3px;

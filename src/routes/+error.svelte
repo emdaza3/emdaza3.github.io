@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>{page.status} | Emily</title>
+	<title>{page.status} | Emily Daza</title>
 </svelte:head>
 
 <h1 class="page-title">{page.status === 404 ? 'Page not found' : 'Something went wrong'}</h1>

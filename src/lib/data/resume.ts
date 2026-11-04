@@ -21,6 +21,13 @@ export const intro =
 
 export const linkedin = 'https://www.linkedin.com/in/emilymdaza/';
 
+/** Ways to reach Emily, shown as icons on the home page (same as her dot.cards). */
+export const contact = {
+	linkedin,
+	email: 'emily.daza@siegfriedgroup.com',
+	phone: '+16502016693'
+};
+
 /** A short intro for the home page, condensed from Emily's LinkedIn bio. */
 export const bio =
 	'I’m an Associate Director and Leadership Advisor at The Siegfried Group in San Francisco, where I help clients navigate complex business challenges. Outside of work, I lead the University of San Francisco’s Recent Graduate Alumni Association. I care about service, continuous growth, and helping people and organizations do their best work.';

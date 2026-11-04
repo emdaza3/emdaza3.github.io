@@ -1,11 +1,9 @@
 <script lang="ts">
+	import Meta from '#lib/components/Meta.svelte';
 	import { intro, linkedin, sections } from '#lib/data/resume.js';
 </script>
 
-<svelte:head>
-	<title>About | Emily</title>
-	<meta name="description" content={intro} />
-</svelte:head>
+<Meta title="About | Emily Daza" description={intro} />
 
 <article>
 	<h1 class="page-title">About</h1>

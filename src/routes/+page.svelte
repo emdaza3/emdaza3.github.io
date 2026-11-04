@@ -1,16 +1,15 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import ContactLinks from '#lib/components/ContactLinks.svelte';
+	import Meta from '#lib/components/Meta.svelte';
 	import Portrait from '#lib/components/Portrait.svelte';
-	import { bio, linkedin } from '#lib/data/resume.js';
+	import { bio } from '#lib/data/resume.js';
 	import { formatDate, pieces } from '#lib/writing.js';
 
 	const latest = pieces[0];
 </script>
 
-<svelte:head>
-	<title>Emily Daza</title>
-	<meta name="description" content={bio} />
-</svelte:head>
+<Meta title="Emily Daza" description={bio} />
 
 <section class="hero">
 	<div class="hello">
@@ -32,9 +31,9 @@
 	</section>
 {/if}
 
-<p class="say-hello">
-	<a href={linkedin} target="_blank" rel="noopener noreferrer">Say hello on LinkedIn</a>
-</p>
+<div class="reach">
+	<ContactLinks />
+</div>
 
 <style>
 	.hero {
@@ -82,9 +81,8 @@
 		color: var(--ink-muted);
 	}
 
-	.say-hello {
-		margin: clamp(2.5rem, 6vw, 4rem) 0 0;
-		font-size: var(--step-1);
+	.reach {
+		margin-top: clamp(2.5rem, 6vw, 4rem);
 	}
 
 	/* Phones: portrait first and smaller, then the greeting and bio. */

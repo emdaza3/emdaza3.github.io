@@ -8,6 +8,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import { nextTheme, syncBrowserColors, themeOnLoad } from '#lib/themes.js';
 	import MobileMenu from '#lib/components/MobileMenu.svelte';
+	import { SITE_NAME, SITE_URL } from '#lib/site.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -52,6 +53,14 @@
 	     updateThemeColor then sets both to the current theme. -->
 	<meta name="theme-color" content="#f8edd8" media="(prefers-color-scheme: light)" />
 	<meta name="theme-color" content="#32261c" media="(prefers-color-scheme: dark)" />
+	<!-- Link previews (iMessage, LinkedIn, Slack, …). Per-page title, description,
+	     and URL come from the Meta component on each page. -->
+	<meta property="og:site_name" content={SITE_NAME} />
+	<meta property="og:image" content="{SITE_URL}/og.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Emily Daza’s portrait in a cameo frame beside her name" />
+	<meta name="twitter:card" content="summary_large_image" />
 	{@html themeOnLoad}
 </svelte:head>
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Meta from '#lib/components/Meta.svelte';
 	import { formatDate } from '#lib/writing.js';
 	import type { PageProps } from './$types';
 
@@ -7,12 +8,11 @@
 	const Content = $derived(data.piece.content);
 </script>
 
-<svelte:head>
-	<title>{data.piece.title} | Emily</title>
-	{#if data.piece.description}
-		<meta name="description" content={data.piece.description} />
-	{/if}
-</svelte:head>
+<Meta
+	title="{data.piece.title} | Emily Daza"
+	description={data.piece.description ?? `${data.piece.title}, by Emily Daza.`}
+	type="article"
+/>
 
 <article>
 	<h1 class="page-title">{data.piece.title}</h1>
